@@ -19,7 +19,7 @@ PROJETO E BRANCH
 [x] Clonar Ubaldo11/trabalho-sist.-internet-2 dentro da pasta alessandro.
 [x] Fazer uma leitura inicial da estrutura e da configuração do projeto.
 [x] Criar a branch local deploy/alessandro.
-[ ] Publicar a branch deploy/alessandro no repositório remoto.
+[x] Publicar a branch deploy/alessandro no repositório remoto.
 [ ] Confirmar que os commits do deploy individual estão somente nessa branch.
 
 ENTENDIMENTO INICIAL DO SISTEMA

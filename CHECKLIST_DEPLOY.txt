@@ -1,0 +1,103 @@
+CHECKLIST DE DEPLOY — SISTEMAS PARA INTERNET II
+================================================
+
+Aluno: Alessandro Goldas da Cruz
+Matrícula: 166600
+Disciplina: Sistemas para Internet II
+Período: 4º Bimestre
+Professor: Gerson Alberto Leiria Nunes
+Etapa: trabalho individual de deploy
+
+OBJETIVO
+--------
+Preparar e publicar a aplicação existente usando Docker para validar o ambiente
+local, Neon para o PostgreSQL gerenciado e Render para hospedar a aplicação.
+Produzir um relatório somente sobre o processo de deploy.
+
+PROJETO E BRANCH
+----------------
+[x] Clonar Ubaldo11/trabalho-sist.-internet-2 dentro da pasta alessandro.
+[x] Fazer uma leitura inicial da estrutura e da configuração do projeto.
+[x] Criar a branch local deploy/alessandro.
+[ ] Publicar a branch deploy/alessandro no repositório remoto.
+[ ] Confirmar que os commits do deploy individual estão somente nessa branch.
+
+ENTENDIMENTO INICIAL DO SISTEMA
+-------------------------------
+- Backend: Python, Flask e Gunicorn; API e arquivos da interface web.
+- Banco: PostgreSQL; o esquema inicial está em db/init.sql.
+- Execução local: Docker Compose.
+- Hospedagem prevista: Neon (PostgreSQL) + Render (aplicação).
+- A aplicação inclui endpoints para servidores ativos e aposentados.
+
+Pontos para validar antes da publicação:
+[ ] Revisar o Docker Compose: atualmente ele define banco e backend, mas não
+    define um serviço frontend separado, apesar da descrição do README sobre
+    uma interface na porta 8080. O backend também serve a página inicial.
+[ ] Conferir portas, comando de inicialização e modo de execução de produção
+    no Render; não assumir que o Compose atual está pronto para produção.
+[ ] Validar os nomes, formato, codificação e colunas dos arquivos locais com
+    os scripts de importação e o esquema SQL antes de carregar qualquer dado.
+
+ETAPA 1 — PREPARAÇÃO E SEGURANÇA DOS DADOS
+-----------------------------------------
+[ ] Confirmar origem, autorização de uso e necessidade dos arquivos de dados.
+[ ] Manter arquivos grandes fora do Git; não enviar CSV/TXT com dados pessoais
+    para o repositório.
+[ ] Usar apenas os dados estritamente necessários e verificar as regras de
+    privacidade antes de copiá-los para um banco na nuvem.
+[ ] Criar .env local com credenciais próprias; confirmar que .env não é versionado.
+[ ] Não colocar senhas, URLs de conexão completas nem tokens no código, Git,
+    capturas de tela ou relatório.
+
+ETAPA 2 — TESTE LOCAL COM DOCKER
+-------------------------------
+[ ] Conferir a instalação e disponibilidade do Docker e do Docker Compose.
+[ ] Revisar Dockerfile, Compose, variáveis de ambiente e inicialização do SQL.
+[ ] Subir a aplicação e o PostgreSQL localmente com credenciais não padrão.
+[ ] Confirmar que o esquema foi criado e testar a página inicial e os endpoints.
+[ ] Validar o fluxo de importação com uma amostra segura antes da carga completa.
+[ ] Registrar comandos, resultados e problemas relevantes para o relatório.
+
+ETAPA 3 — BANCO NO NEON
+----------------------
+[ ] Criar o projeto e o banco PostgreSQL no Neon.
+[ ] Aplicar db/init.sql e validar tabelas, índices e extensões necessárias.
+[ ] Configurar a conexão SSL e os dados de conexão sem expor segredos.
+[ ] Definir e testar o procedimento seguro de carga dos dados autorizados.
+[ ] Conferir contagem de registros e consultas de validação após a carga.
+
+ETAPA 4 — APLICAÇÃO NO RENDER
+----------------------------
+[ ] Definir o serviço do Render e a estratégia de build/start compatível com
+    o projeto (Docker ou comandos nativos), incluindo a porta esperada.
+[ ] Configurar no Render as variáveis de ambiente do Neon usando o painel
+    seguro, sem incluí-las no repositório.
+[ ] Publicar a branch deploy/alessandro e executar o deploy inicial.
+[ ] Testar a URL pública, a interface, os endpoints e a conexão ao Neon.
+[ ] Verificar logs, comportamento após reinício e mensagens de erro.
+[ ] Registrar URL pública e evidências sem credenciais nem dados pessoais.
+
+ETAPA 5 — RELATÓRIO (SOMENTE SOBRE O DEPLOY)
+-------------------------------------------
+[ ] Criar o relatório final focado somente em: arquitetura de hospedagem,
+    teste local, configuração do Neon, configuração do Render, publicação,
+    validações, evidências e problemas/resoluções do deploy.
+[ ] Identificar aluno, matrícula, disciplina, bimestre e professor.
+[ ] Incluir URLs e capturas pertinentes, ocultando segredos e dados pessoais.
+[ ] Não transformar o documento em relatório geral do desenvolvimento do
+    sistema; registrar apenas o trabalho individual de implantação.
+[ ] Revisar e entregar o relatório conforme as orientações do professor.
+
+CONTROLE DE EXECUÇÃO
+--------------------
+Data de início: ____________________
+URL do repositório: https://github.com/Ubaldo11/trabalho-sist.-internet-2
+Branch: deploy/alessandro
+URL do Render: _____________________
+Projeto Neon: ______________________
+Data de conclusão: __________________
+
+Observações:
+____________________________________________________________________________
+____________________________________________________________________________

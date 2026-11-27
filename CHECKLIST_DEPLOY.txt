@@ -20,7 +20,7 @@ PROJETO E BRANCH
 [x] Fazer uma leitura inicial da estrutura e da configuração do projeto.
 [x] Criar a branch local deploy/alessandro.
 [x] Publicar a branch deploy/alessandro no repositório remoto.
-[ ] Confirmar que os commits do deploy individual estão somente nessa branch.
+[x] Confirmar que os commits do deploy individual estão somente nessa branch.
 
 ENTENDIMENTO INICIAL DO SISTEMA
 -------------------------------

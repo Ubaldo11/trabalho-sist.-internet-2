@@ -46,16 +46,17 @@ ETAPA 1 — PREPARAÇÃO E SEGURANÇA DOS DADOS
     para o repositório.
 [ ] Usar apenas os dados estritamente necessários e verificar as regras de
     privacidade antes de copiá-los para um banco na nuvem.
-[ ] Criar .env local com credenciais próprias; confirmar que .env não é versionado.
+[x] Criar .env local com credenciais próprias; confirmar que .env não é versionado.
 [ ] Não colocar senhas, URLs de conexão completas nem tokens no código, Git,
     capturas de tela ou relatório.
 
 ETAPA 2 — TESTE LOCAL COM DOCKER
 -------------------------------
-[ ] Conferir a instalação e disponibilidade do Docker e do Docker Compose.
-[ ] Revisar Dockerfile, Compose, variáveis de ambiente e inicialização do SQL.
-[ ] Subir a aplicação e o PostgreSQL localmente com credenciais não padrão.
-[ ] Confirmar que o esquema foi criado e testar a página inicial e os endpoints.
+[x] Conferir a instalação e disponibilidade do Docker e do Docker Compose.
+[x] Revisar Dockerfile, Compose, variáveis de ambiente e inicialização do SQL.
+[x] Subir a aplicação e o PostgreSQL localmente com credenciais não padrão.
+[x] Confirmar que o esquema foi criado e testar a página inicial e os endpoints
+    (HTTP 200; endpoints sem registros porque os dados não foram importados).
 [ ] Validar o fluxo de importação com uma amostra segura antes da carga completa.
 [ ] Registrar comandos, resultados e problemas relevantes para o relatório.
 
@@ -94,10 +95,16 @@ CONTROLE DE EXECUÇÃO
 Data de início: ____________________
 URL do repositório: https://github.com/Ubaldo11/trabalho-sist.-internet-2
 Branch: deploy/alessandro
+Teste local: http://localhost:5001 (interface e APIs HTTP 200; PostgreSQL healthy)
 URL do Render: _____________________
 Projeto Neon: ______________________
 Data de conclusão: __________________
 
 Observações:
-____________________________________________________________________________
+O teste local foi feito sem importar dados: os endpoints respondem HTTP 200,
+mas retornam listas vazias. O Compose usa as portas locais 5433 (PostgreSQL)
+e 5001 (aplicação), por causa de uma porta 5000 já ocupada neste computador.
+O container pré-existente com nome fixo foi preservado; o Compose agora gera
+nomes de container por projeto. A aplicação no container é servida por Gunicorn,
+e .env foi excluído do contexto da imagem Docker.
 ____________________________________________________________________________

@@ -73,7 +73,7 @@ ETAPA 4 — APLICAÇÃO NO RENDER
 [ ] Definir o serviço do Render e a estratégia de build/start compatível com
     o projeto (Docker, backend/Dockerfile), incluindo a porta dinâmica PORT.
 [ ] Configurar no Render as variáveis de ambiente do Neon usando o painel
-    seguro, sem incluí-las no repositório.
+    seguro, usando DATABASE_URL e sem incluí-la no repositório.
 [ ] Publicar a branch deploy/alessandro e executar o deploy inicial.
 [ ] Testar a URL pública, a interface, os endpoints e a conexão ao Neon.
 [ ] Verificar logs, comportamento após reinício e mensagens de erro.

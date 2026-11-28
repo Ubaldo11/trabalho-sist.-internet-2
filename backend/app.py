@@ -29,6 +29,7 @@ DB_USER = os.getenv("DB_USER", "postgres")
 DB_PASS = os.getenv("DB_PASS", "postgres")
 DB_PORT = os.getenv("DB_PORT", "5432")
 DB_SSLMODE = os.getenv("DB_SSLMODE", "prefer")
+DATABASE_URL = os.getenv("DATABASE_URL")
 
 ESTADOS_VALIDOS = {
     'AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA',
@@ -37,6 +38,14 @@ ESTADOS_VALIDOS = {
 }
 
 def get_db_connection():
+    if DATABASE_URL:
+        return psycopg2.connect(
+            DATABASE_URL,
+            sslmode="require",
+            cursor_factory=RealDictCursor,
+            connect_timeout=5,
+        )
+
     return psycopg2.connect(
         host=DB_HOST,
         dbname=DB_NAME,

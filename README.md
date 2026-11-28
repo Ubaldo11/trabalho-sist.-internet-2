@@ -16,13 +16,10 @@ docker compose up --build
 
 ### Configuração do PostgreSQL
 
-O backend lê `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`, `DB_PORT` e
-`DB_SSLMODE` do ambiente ou do arquivo `.env` local. No Compose, os padrões
-continuam apontando para o PostgreSQL local (`db`) sem exigir SSL. Para usar o
-Neon, configure as variáveis com os dados do projeto e defina `DB_SSLMODE=require`.
-No painel do Neon, use **Connect** e selecione o branch, o banco `neondb` e o
-usuário para consultar host, usuário, banco e porta; mantenha a senha apenas no
-`.env` local ou no painel seguro do serviço de hospedagem.
+Localmente, o backend lê `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`, `DB_PORT`
+e `DB_SSLMODE` do ambiente ou do arquivo `.env`. No Compose, os padrões
+continuam apontando para o PostgreSQL local (`db`) sem exigir SSL. Se
+`DATABASE_URL` estiver definida, o backend a prioriza e exige SSL.
 
 Não envie `.env` ao Git nem compartilhe a senha ou a URL completa de conexão.
 
@@ -34,17 +31,16 @@ do projeto como diretório raiz e informe `backend/Dockerfile` como Dockerfile.
 O comando de inicialização já respeita a variável `PORT` do Render; localmente,
 o Compose mantém a porta interna `5000`.
 
-No painel do serviço, configure as variáveis de ambiente usando os valores do
-Neon, sem colocá-los no Git:
+No Render, configure somente a variável abaixo usando a URL de conexão do Neon,
+sem colocá-la no Git:
 
 | Variável | Valor |
 |---|---|
-| `DB_HOST` | Host do banco Neon |
-| `DB_NAME` | `neondb` |
-| `DB_USER` | Usuário do banco Neon |
-| `DB_PASS` | Senha do banco Neon (marcar como secreta) |
-| `DB_PORT` | Porta informada pelo Neon |
-| `DB_SSLMODE` | `require` |
+| `DATABASE_URL` | URL PostgreSQL copiada de **Connect** no Neon (marcar como secreta) |
+
+No Neon, selecione o projeto, branch e banco corretos em **Connect**, copie a
+URL PostgreSQL e cole-a diretamente no campo `DATABASE_URL` do Render. Não
+revele nem envie essa URL pelo chat. A aplicação força SSL ao conectar.
 
 Use `/` como caminho de health check. Após o primeiro deploy, teste a página
 inicial e os endpoints `/api/servidores` e `/api/servidores-aposentados`.

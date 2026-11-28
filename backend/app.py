@@ -28,6 +28,7 @@ DB_NAME = os.getenv("DB_NAME", "servidores_db")
 DB_USER = os.getenv("DB_USER", "postgres")
 DB_PASS = os.getenv("DB_PASS", "postgres")
 DB_PORT = os.getenv("DB_PORT", "5432")
+DB_SSLMODE = os.getenv("DB_SSLMODE", "prefer")
 
 ESTADOS_VALIDOS = {
     'AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA',
@@ -42,6 +43,7 @@ def get_db_connection():
         user=DB_USER,
         password=DB_PASS,
         port=DB_PORT,
+        sslmode=DB_SSLMODE,
         cursor_factory=RealDictCursor,
         connect_timeout=5
     )

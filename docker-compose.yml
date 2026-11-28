@@ -26,11 +26,13 @@ services:
     ports:
       - "${WEB_HOST_PORT:-5000}:5000"
     environment:
-      DB_HOST: db
+      PORT: 5000
+      DB_HOST: ${DB_HOST:-db}
       DB_NAME: ${DB_NAME:-servidores_db}
       DB_USER: ${DB_USER:-postgres}
       DB_PASS: ${DB_PASS:-postgres}
-      DB_PORT: 5432
+      DB_PORT: ${DB_PORT:-5432}
+      DB_SSLMODE: ${DB_SSLMODE:-prefer}
     depends_on:
       db:
         condition: service_healthy

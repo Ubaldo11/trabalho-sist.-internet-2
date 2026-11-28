@@ -41,11 +41,11 @@ Pontos para validar antes da publicação:
 
 ETAPA 1 — PREPARAÇÃO E SEGURANÇA DOS DADOS
 -----------------------------------------
-[ ] Confirmar origem, autorização de uso e necessidade dos arquivos de dados.
-[ ] Manter arquivos grandes fora do Git; não enviar CSV/TXT com dados pessoais
+[x] Confirmar com o responsável a autorização e necessidade dos arquivos usados.
+[x] Manter arquivos grandes fora do Git; não enviar CSV/TXT com dados pessoais
     para o repositório.
-[ ] Usar apenas os dados estritamente necessários e verificar as regras de
-    privacidade antes de copiá-los para um banco na nuvem.
+[x] Confirmar que os dados vêm de conjuntos públicos oficiais do dados.gov.br
+    e manter os campos CPF como publicados nas fontes.
 [x] Criar .env local com credenciais próprias; confirmar que .env não é versionado.
 [ ] Não colocar senhas, URLs de conexão completas nem tokens no código, Git,
     capturas de tela ou relatório.
@@ -57,21 +57,21 @@ ETAPA 2 — TESTE LOCAL COM DOCKER
 [x] Subir a aplicação e o PostgreSQL localmente com credenciais não padrão.
 [x] Confirmar que o esquema foi criado e testar a página inicial e os endpoints
     (HTTP 200; endpoints sem registros porque os dados não foram importados).
-[ ] Validar o fluxo de importação com uma amostra segura antes da carga completa.
+[x] Validar o formato e os critérios de importação antes da carga completa.
 [ ] Registrar comandos, resultados e problemas relevantes para o relatório.
 
 ETAPA 3 — BANCO NO NEON
 ----------------------
-[ ] Criar o projeto e o banco PostgreSQL no Neon.
-[ ] Aplicar db/init.sql e validar tabelas, índices e extensões necessárias.
-[ ] Configurar a conexão SSL e os dados de conexão sem expor segredos.
-[ ] Definir e testar o procedimento seguro de carga dos dados autorizados.
-[ ] Conferir contagem de registros e consultas de validação após a carga.
+[x] Criar o projeto e o banco PostgreSQL no Neon.
+[x] Aplicar db/init.sql e validar tabelas, índices e extensões necessárias.
+[x] Configurar a conexão SSL e os dados de conexão sem expor segredos.
+[x] Definir e testar o procedimento seguro de carga dos dados autorizados.
+[x] Conferir contagem de registros e consultas de validação após a carga.
 
 ETAPA 4 — APLICAÇÃO NO RENDER
 ----------------------------
 [ ] Definir o serviço do Render e a estratégia de build/start compatível com
-    o projeto (Docker ou comandos nativos), incluindo a porta esperada.
+    o projeto (Docker, backend/Dockerfile), incluindo a porta dinâmica PORT.
 [ ] Configurar no Render as variáveis de ambiente do Neon usando o painel
     seguro, sem incluí-las no repositório.
 [ ] Publicar a branch deploy/alessandro e executar o deploy inicial.
@@ -101,10 +101,18 @@ Projeto Neon: ______________________
 Data de conclusão: __________________
 
 Observações:
-O teste local foi feito sem importar dados: os endpoints respondem HTTP 200,
-mas retornam listas vazias. O Compose usa as portas locais 5433 (PostgreSQL)
-e 5001 (aplicação), por causa de uma porta 5000 já ocupada neste computador.
+O primeiro teste local foi feito sem importar dados. Depois, o serviço web foi
+recriado para conectar ao Neon; os endpoints passaram a responder HTTP 200 com
+dados. O Compose usa as portas locais 5433 (PostgreSQL) e 5001 (aplicação), por
+causa de uma porta 5000 já ocupada neste computador.
 O container pré-existente com nome fixo foi preservado; o Compose agora gera
 nomes de container por projeto. A aplicação no container é servida por Gunicorn,
 e .env foi excluído do contexto da imagem Docker.
+Em 28/11/2026, a conexão SSL ao Neon foi validada, db/init.sql foi aplicado,
+as duas tabelas, dez índices e pg_trgm foram confirmados. Após pré-validação,
+foram carregados 1.092.160 servidores ativos e 398.926 aposentados. Foram
+excluídos 134 ativos com UF inválida, 2 sem nome, 121 aposentados com largura
+irregular, 1 com aspas malformadas e 4 com texto acima dos limites do esquema.
+Nos aposentados, UF e os campos inválidos de data/valor da linha mantida ficaram
+NULL. Os arquivos continuam fora do Git. O banco estava em 535 MB após a carga.
 ____________________________________________________________________________

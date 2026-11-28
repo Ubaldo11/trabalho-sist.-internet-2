@@ -27,9 +27,10 @@ Não envie `.env` ao Git nem compartilhe a senha ou a URL completa de conexão.
 
 Crie um **Web Service** ligado ao repositório `Ubaldo11/trabalho-sist.-internet-2`
 e selecione a branch `deploy/alessandro`. Use o runtime **Docker**, deixe a raiz
-do projeto como diretório raiz e informe `backend/Dockerfile` como Dockerfile.
-O comando de inicialização já respeita a variável `PORT` do Render; localmente,
-o Compose mantém a porta interna `5000`.
+do projeto como diretório raiz e deixe o Render usar o `Dockerfile` da raiz
+(ou selecione explicitamente `Dockerfile`). Deixe **Docker Command** vazio para
+usar o Gunicorn definido no Dockerfile; ele respeita a variável `PORT` do Render
+e, localmente, o Compose mantém a porta interna `5000`.
 
 No Render, configure somente a variável abaixo usando a URL de conexão do Neon,
 sem colocá-la no Git:

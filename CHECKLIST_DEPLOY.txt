@@ -71,7 +71,7 @@ ETAPA 3 — BANCO NO NEON
 ETAPA 4 — APLICAÇÃO NO RENDER
 ----------------------------
 [ ] Definir o serviço do Render e a estratégia de build/start compatível com
-    o projeto (Docker, backend/Dockerfile), incluindo a porta dinâmica PORT.
+    o projeto (Dockerfile da raiz com Gunicorn), incluindo a porta dinâmica PORT.
 [ ] Configurar no Render as variáveis de ambiente do Neon usando o painel
     seguro, usando DATABASE_URL e sem incluí-la no repositório.
 [ ] Publicar a branch deploy/alessandro e executar o deploy inicial.

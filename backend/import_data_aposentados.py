@@ -77,10 +77,18 @@ def clean_data(filepath):
 def run_import(csv_filepath):
     print(f"Lendo o arquivo de dados em: {csv_filepath}")
     df = clean_data(csv_filepath)
-    
-    conn = psycopg2.connect(
-        host=DB_HOST, dbname=DB_NAME, user=DB_USER, password=DB_PASS, port=DB_PORT
-    )
+        
+    database_url = os.getenv("DATABASE_URL")
+
+    if database_url:
+        conn = psycopg2.connect(database_url)
+        print("FOI")
+    else:
+        conn = psycopg2.connect(
+            host=DB_HOST, dbname=DB_NAME, user=DB_USER, password=DB_PASS, port=DB_PORT
+        )
+
+
     cursor = conn.cursor()
 
     insert_query = """

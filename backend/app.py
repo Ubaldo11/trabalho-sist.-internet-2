@@ -35,15 +35,19 @@ ESTADOS_VALIDOS = {
     'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO'
 }
 
+DATABASE_URL = os.getenv("DATABASE_URL")
+
 def get_db_connection():
+    if DATABASE_URL:
+        print("FOI")
+        return psycopg2.connect(DATABASE_URL)
+    # Fallback para variáveis individuais (ambiente local)
     return psycopg2.connect(
-        host=DB_HOST,
-        dbname=DB_NAME,
-        user=DB_USER,
-        password=DB_PASS,
-        port=DB_PORT,
-        cursor_factory=RealDictCursor,
-        connect_timeout=5
+        host=os.getenv("DB_HOST", "localhost"),
+        dbname=os.getenv("DB_NAME", "servidores_db"),
+        user=os.getenv("DB_USER", "postgres"),
+        password=os.getenv("DB_PASS", "postgres"),
+        port=os.getenv("DB_PORT", "5432")
     )
 
 # -----------------------------------------------------------------------------

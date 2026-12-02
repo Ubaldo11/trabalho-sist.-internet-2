@@ -131,7 +131,7 @@ def buscar_servidores():
 
     try:
         conn = get_db_connection()
-        cursor = conn.cursor()
+        cursor = conn.cursor(cursor_factory=RealDictCursor)
 
         cursor.execute(query_count, tuple(params))
         total_records = cursor.fetchone()['total']
@@ -230,7 +230,7 @@ def buscar_servidores_aposentados():
 
     try:
         conn = get_db_connection()
-        cursor = conn.cursor()
+        cursor = conn.cursor(cursor_factory=RealDictCursor)
 
         cursor.execute(query_count, tuple(params))
         total_records = cursor.fetchone()['total']
